@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<title>AAMUSH ABI FRONT DESK | Hospital Management System</title>
+<style>
+:root{
+ --navy:#102b46;--navy2:#173d5c;--teal:#087f83;
+ --teal2:#0da5a0;--gold:#d5ad59;--bg:#f3f6fa;
+ --white:#fff;--text:#25364a;--muted:#78879a;
+ --border:#e3e9ef;--red:#c74747;--green:#16865b;
+ --shadow:0 5px 22px rgba(20,45,70,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:260px;background:var(--navy);color:#fff;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:20;display:flex;flex-direction:column}
+.brand{padding:25px 20px 20px;border-bottom:1px solid #ffffff20}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--teal);display:grid;place-items:center;font-size:21px;font-weight:900;color:#fff;margin-bottom:12px}
+.brand h2{font-size:17px;letter-spacing:.5px;margin:0}
+.brand p{font-size:11px;color:#b8c9d7;margin:7px 0 0}
+.nav-label{font-size:10px;color:#91a9bd;letter-spacing:1.5px;padding:22px 20px 8px;font-weight:800}
+.nav button{border:0;background:transparent;color:#d5e0e9;width:100%;text-align:left;padding:12px 19px;display:flex;align-items:center;gap:12px;font-size:13px;border-left:3px solid transparent}
+.nav button:hover,.nav button.active{background:#ffffff12;color:#fff;border-left-color:var(--gold)}
+.nav button span:first-child{width:20px;text-align:center;font-size:16px}
+.sidebar-foot{margin-top:auto;padding:18px 20px;border-top:1px solid #ffffff20;color:#aabac8;font-size:11px;line-height:1.8}
+.main{margin-left:260px;width:calc(100% - 260px);min-width:0}
+.topbar{height:72px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:10}
+.top-left{display:flex;align-items:center;gap:12px}
+.topbar h3{margin:0;font-size:17px}
+.topbar small{display:block;color:var(--muted);margin-top:4px;font-size:11px}
+.top-right{display:flex;align-items:center;gap:13px}
+.status{font-size:11px;color:var(--green);background:#e8f6ef;padding:8px 11px;border-radius:20px}
+.avatar{width:36px;height:36px;background:#e3f0f1;color:var(--teal);border-radius:50%;display:grid;place-items:center;font-weight:800}
+.content{padding:26px;max-width:1600px;margin:auto}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:23px}
+.welcome h1{font-size:24px;margin:0 0 7px;color:var(--navy)}
+.welcome p{margin:0;color:var(--muted);font-size:13px}
+.date-label{font-size:12px;color:var(--muted)}
+.grid{display:grid;gap:17px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}
+.stat,.panel{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
+.stat{padding:19px}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#e8f4f4;font-size:19px}
+.stat small{font-size:11px;color:var(--muted)}
+.stat h2{margin:13px 0 4px;font-size:27px;color:var(--navy)}
+.stat p{font-size:11px;color:var(--muted);margin:0}
+.two{grid-template-columns:1.25fr .75fr}
+.panel{padding:19px;margin-bottom:18px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.panel-head h3{margin:0;font-size:15px;color:var(--navy)}
+.panel-head small{color:var(--muted);font-size:11px}
+.btn{border:0;border-radius:7px;padding:10px 14px;background:var(--teal);color:#fff;font-size:12px;font-weight:700}
+.btn:hover{filter:brightness(.94)}
+.btn.secondary{background:#e8f1f5;color:var(--navy)}
+.btn.dark{background:var(--navy)}
+.btn.danger{background:#fff0f0;color:var(--red)}
+.btn.gold{background:var(--gold);color:#30240d}
+.btn.small{padding:7px 10px;font-size:11px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.quick{padding:15px 10px;background:#f5f8fa;border:1px solid var(--border);border-radius:9px;text-align:center;color:var(--navy);font-size:12px;font-weight:700}
+.quick:hover{background:#e8f4f4;border-color:var(--teal)}
+.quick b{display:block;font-size:22px;margin-bottom:8px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th{text-align:left;font-size:10px;letter-spacing:.5px;color:var(--muted);padding:11px 9px;background:#f7f9fb}
+td{padding:12px 9px;border-bottom:1px solid #edf0f3;font-size:12px}
+tr:last-child td{border-bottom:0}
+.tag{padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700;background:#edf2f7;color:#516477;display:inline-block}
+.tag.green{background:#e6f5ed;color:#16865b}
+.tag.amber{background:#fff5df;color:#a36d0d}
+.tag.red{background:#ffeded;color:#bd3d3d}
+.tag.blue{background:#e8f2fc;color:#276b9c}
+.search{padding:10px 12px;border:1px solid var(--border);border-radius:7px;width:230px;max-width:100%;outline:none}
+.search:focus,input:focus,select:focus,textarea:focus{border-color:var(--teal)!important;outline:2px solid #087f8318}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:15px}
+.toolbar .search{flex:1;min-width:150px}
+.page-title{margin:0 0 5px;color:var(--navy);font-size:22px}
+.page-sub{font-size:12px;color:var(--muted);margin:0 0 20px}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:13px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;color:#526477;font-weight:700}
+.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:7px;background:#fff;color:var(--text);font-size:12px}
+.field textarea{min-height:85px;resize:vertical}
+.modal-bg{position:fixed;inset:0;background:#071a2dcc;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:13px;width:min(650px,100%);max-height:90vh;overflow-y:auto;padding:23px;box-shadow:0 20px 60px #0003}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-head h3{margin:0;color:var(--navy)}
+.close{border:0;background:#eef2f5;border-radius:50%;width:31px;height:31px;font-size:18px}
+.notice{background:#fff8e9;border-left:4px solid var(--gold);padding:12px 14px;border-radius:5px;font-size:11px;line-height:1.6;color:#72551d;margin-bottom:16px}
+.footer{text-align:center;padding:24px;color:var(--muted);font-size:10px}
+.menu-toggle{display:none;border:0;background:#eef3f6;padding:8px;border-radius:7px}
+.chart-bars{display:flex;align-items:end;gap:12px;height:145px;padding-top:15px}
+.bar-col{flex:1;text-align:center;font-size:10px;color:var(--muted)}
+.bar{background:linear-gradient(180deg,var(--teal2),var(--teal));border-radius:5px 5px 0 0;min-height:4px;margin-bottom:7px}
+.record-card{padding:13px;border:1px solid var(--border);border-radius:9px;margin-bottom:10px}
+.record-card strong{color:var(--navy);font-size:13px}
+.record-card p{font-size:11px;color:var(--muted);margin:6px 0}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .sidebar{transform:translateX(-100%);transition:.25s}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%}
+ .menu-toggle{display:block}
+ .topbar{padding:0 14px;height:62px}
+ .content{padding:17px 13px}
+ .welcome{align-items:flex-start;flex-direction:column}
+ .quick-grid{grid-template-columns:repeat(2,1fr)}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .top-right .status{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand">
+  <div class="logo">A</div>
+  <h2>AAMUSH ABI FRONT DESK</h2>
+  <p>INTEGRATED HOSPITAL MANAGEMENT SYSTEM</p>
+ </div>
+ <nav class="nav" id="navigation">
+  <div class="nav-label">MAIN MENU</div>
+  <button class="active" data-page="dashboard"><span>▦</span> Dashboard</button>
+  <button data-page="patients"><span>♙</span> Patient Management</button>
+  <button data-page="appointments"><span>▣</span> Appointments</button>
+  <button data-page="reception"><span>⌂</span> Reception & Check-in</button>
+  <button data-page="queue"><span>☷</span> Patient Queue</button>
+  <div class="nav-label">CLINICAL SERVICES</div>
+  <button data-page="triage"><span>♥</span> Nursing & Triage</button>
+  <button data-page="consultations"><span>✚</span> Consultations</button>
+  <button data-page="laboratory"><span>⚗</span> Laboratory</button>
+  <button data-page="radiology"><span>▧</span> Radiology & Imaging</button>
+  <button data-page="pharmacy"><span>✚</span> Pharmacy</button>
+  <div class="nav-label">HOSPITAL OPERATIONS</div>
+  <button data-page="billing"><span>▤</span> Accounts & Billing</button>
+  <button data-page="payments"><span>⇄</span> Payments & Receipts</button>
+  <button data-page="admissions"><span>▣</span> Admissions & Wards</button>
+  <button data-page="discharge"><span>⇥</span> Discharge</button>
+  <button data-page="inventory"><span>▦</span> Stores & Inventory</button>
+  <button data-page="staff"><span>♧</span> Staff Management</button>
+  <div class="nav-label">MANAGEMENT</div>
+  <button data-page="reports"><span>▥</span> Reports & Analytics</button>
+  <button data-page="settings"><span>⚙</span> System Settings</button>
+ </nav>
+ <div class="sidebar-foot">
+  <strong>AAMUSH TECHNOLOGIES</strong><br>
+  Healthcare Management Solutions<br>
+  Version 1.0 · Demonstration
+ </div>
+</aside>
+<main class="main">
+ <header class="topbar">
+  <div class="top-left">
+   <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+   <div><h3 id="topTitle">Hospital Dashboard</h3><small>Mbezi Medical Clinic · Mbezi Beach, Dar es Salaam</small></div>
+  </div>
+  <div class="top-right"><span class="status">● Demonstration mode</span><div class="avatar">A</div></div>
+ </header>
+ <section class="content" id="screen"></section>
+ <div class="footer">© 2026 AAMUSH TECHNOLOGIES · AAMUSH ABI FRONT DESK · Hospital Management System</div>
+</main>
+</div>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+ <div class="modal">
+  <div class="modal-head"><h3 id="modalTitle">New Record</h3><button class="close" onclick="closeModal()">×</button></div>
+  <div id="modalBody"></div>
+ </div>
+</div>
+<div id="toast" style="position:fixed;bottom:20px;right:20px;background:#102b46;color:white;padding:13px 18px;border-radius:8px;display:none;z-index:100;font-size:12px;box-shadow:0 8px 25px #0003"></div>
+<script>
+"use strict";
+const KEY="aamush_abi_hims_demo_v1";
+const defaults={
+ patients:[],appointments:[],queue:[],triage:[],consultations:[],
+ laboratory:[],radiology:[],prescriptions:[],medicines:[],
+ invoices:[],payments:[],admissions:[],discharges:[],inventory:[],staff:[]
+};
+let db=loadDB(),currentPage="dashboard";
+function loadDB(){
+ try{return {...structuredClone(defaults),...JSON.parse(localStorage.getItem(KEY)||"{}")}}
+ catch(e){return structuredClone(defaults)}
+}
+function saveDB(){localStorage.setItem(KEY,JSON.stringify(db))}
+function id(prefix){return prefix+"-"+Date.now().toString(36).toUpperCase()+"-"+Math.floor(Math.random()*900+100)}
+function money(n){return "TZS "+Number(n||0).toLocaleString("en-US")}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function dateNow(){return new Date().toISOString().slice(0,10)}
+function timeNow(){return new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}
+function toast(msg){
+ const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";
+ clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2800)
+}
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
+function go(page){
+ currentPage=page;
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ document.getElementById("sidebar").classList.remove("open");
+ const titles={dashboard:"Hospital Dashboard",patients:"Patient Management",appointments:"Appointments",reception:"Reception Operations",queue:"Patient Queue",triage:"Nursing & Triage",consultations:"Clinical Consultations",laboratory:"Laboratory",radiology:"Radiology & Imaging",pharmacy:"Pharmacy",billing:"Accounts & Billing",payments:"Payments & Receipts",admissions:"Admissions & Wards",discharge:"Patient Discharge",inventory:"Stores & Inventory",staff:"Staff Management",reports:"Reports & Analytics",settings:"System Settings"};
+ document.getElementById("topTitle").textContent=titles[page]||page;
+ render()
+}
+document.getElementById("navigation").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-page]");if(b)go(b.dataset.page)
+});
+function pageHead(title,sub,action=""){
+ return `<h1 class="page-title">${title}</h1><p class="page-sub">${sub}</p>${action}`
+}
+function stat(label,value,icon,detail=""){
+ return `<div class="stat"><div class="stat-top"><small>${label}</small><span class="stat-icon">${icon}</span></div><h2>${value}</h2><p>${detail}</p></div>`
+}
+function table(headers,rows){
+ if(!rows.length)return `<div class="empty">No records available. Use the action button to create a record.</div>`;
+ return `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`
+}
+function patientName(pid){return db.patients.find(p=>p.id===pid)?.name||"Unknown patient"}
+function patientOptions(){return db.patients.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${esc(p.id)}</option>`).join("")}
+function field(name,label,type="text",opts=null,required=true,full=false){
+ let input=type==="select"?`<select name="${name}" ${required?"required":""}><option value="">Select ${label}</option>${(opts||[]).map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select>`:
+ type==="textarea"?`<textarea name="${name}" ${required?"required":""}></textarea>`:
+ `<input name="${name}" type="${type}" ${required?"required":""}>`;
+ return `<div class="field ${full?"full":""}"><label>${label}${required?" *":""}</label>${input}</div>`
+}
+function openForm(title,fields,callback,submit="Save Record"){
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalBody").innerHTML=`<form id="recordForm"><div class="form-grid">${fields.join("")}</div><div class="actions" style="margin-top:20px"><button class="btn" type="submit">${submit}</button><button class="btn secondary" type="button" onclick="closeModal()">Cancel</button></div></form>`;
+ document.getElementById("modalBg").classList.add("show");
+ document.getElementById("recordForm").onsubmit=e=>{
+  e.preventDefault();const data=Object.fromEntries(new FormData(e.target).entries());
+  callback(data);closeModal();saveDB();render()
+ }
+}
+function closeModal(){document.getElementById("modalBg").classList.remove("show")}
+function addPatient(){
+ openForm("Register New Patient",[
+ field("name","Patient full name"),field("dob","Date of birth","date"),
+ field("gender","Gender","select",["Female","Male","Other"]),
+ field("phone","Telephone number","tel"),field("email","Email address","email",null,false),
+ field("address","Residential address"),field("nextOfKin","Next of kin"),field("kinPhone","Next of kin telephone","tel"),
+ field("category","Payment category","select",["Cash","Insurance","Corporate","Other"]),
+ field("insurance","Insurance provider", "text",null,false),
+ field("notes","Registration notes","textarea",null,false,true)
+ ],d=>{const p={...d,id:id("PAT"),created:dateNow(),status:"Registered"};db.patients.unshift(p);toast("Patient registered: "+p.id)})
+}
+function addAppointment(){
+ openForm("Book Appointment",[
+ field("patientId","Patient","select",db.patients.map(p=>p.name+"|"+p.id).map(x=>x.split("|")[1])),
+ field("date","Appointment date","date"),field("time","Appointment time","time"),
+ field("department","Department","select",["General Outpatient","Paediatrics","Maternity","Surgery","Dental","Eye Clinic","Other"]),
+ field("doctor","Doctor / clinician"),field("reason","Reason for visit","textarea",null,true,true)
+ ],d=>{d.id=id("APT");d.status="Booked";db.appointments.unshift(d);toast("Appointment booked")})
+}
+function addQueue(){
+ if(!db.patients.length)return toast("Register a patient first");
+ openForm("Patient Check-in",[
+ field("patientId","Patient","select",db.patients.map(p=>p.name+"|"+p.id).map(x=>x.split("|")[1])),
+ field("department","Service / department","select",["Reception","Triage","General Outpatient","Paediatrics","Maternity","Laboratory","Radiology","Pharmacy","Other"]),
+ field("priority","Priority","select",["Routine","Urgent","Emergency"]),
+ field("notes","Reception notes","textarea",null,false,true)
+ ],d=>{d.id=id("Q");d.arrival=timeNow();d.date=dateNow();d.status="Waiting";db.queue.push(d);toast("Patient added to queue")})
+}
+function addTriage(){
+ openForm("Nursing Assessment & Triage",[
+ field("patientId","Patient","select",db.patients.map(p=>p.name+"|"+p.id).map(x=>x.split("|")[1])),
+ field("priority","Triage priority","select",["Routine","Urgent","Emergency"]),
+ field("temperature","Temperature °C","number"),field("pulse","Pulse rate","number"),
+ field("bp","Blood pressure"),field("spo2","Oxygen saturation %","number"),
+ field("weight","Weight kg","number"),field("nurse","Nurse / officer"),
+ field("notes","Assessment notes","textarea",null,true,true)
+ ],d=>{d.id=id("TRI");d.date=dateNow();db.triage.unshift(d);toast("Triage assessment saved")})
+}
+function addConsultation(){
+ openForm("Clinical Consultation",[
+ field("patientId","Patient","select",db.patients.map(p=>p.name+"|"+p.id).map(x=>x.split("|")[1])),
+ field("doctor","Doctor / clinician"),field("complaint","Presenting complaint","textarea",null,true,true),
+ field("history","Clinical history","textarea",null,true,true),
+ field("examination","Examination findings","textarea",null,true,true),
+ field("diagnosis","Diagnosis","textarea",null,true,true),
+ field("treatment","Treatment plan","textarea",null,true,true),
+ field("followup","Follow-up date","date",null,false)
+ ],d=>{d.id=id("CON");d.date=dateNow();db.consultations.unshift(d);toast("Consultation saved")})
+}
+function addServiceRequest(type){
+ const isLab=type==="laboratory";
+ openForm(isLab?"New Laboratory Request":"New Radiology Request",[
+ field("patientId","Patient","select",db.patients.map(p=>p.name+"|"+p.id).map(x=>x.split("|")[1])),
+ field("test","Test / procedure"),field("requestedBy","Requesting clinician"),
+ field("priority","Priority","select",["Routine","Urgent","Emergency"]),
+ field("notes","Clinical notes","textarea",null,false,true)
+ ],d=>{d.id=id(isLab?"LAB":"RAD");d.date=dateNow();d.status="Requested";(isLab?db.laboratory:db.radiology).unshift(d);toast("Request recorded")})
+}
+function addPrescription(){
+ openForm("New Prescription",[
+ field("patientId","Patient","select",db.patients.map(p=>p.name+"|"+p.id).map(x=>x.split("|")[1])),
+ field("medicine","Medicine"),field("dosage","Dosage"),field("frequency","Frequency"),
+ field("duration","Duration"),field("quantity","Quantity","number"),
+ field("prescriber","Prescribing clinician"),
+ field("instructions","Instructions","textarea",null,false,true)
+ ],d=>{d.id=id("RX");d.date=dateNow();d.status="Prescribed";db.prescriptions.unshift(d);toast("Prescription recorded")})
+}
+function addMedicine(){
+ openForm("Add Medicine to Pharmacy",[
+ field("name","Medicine name"),field("strength","Strength / formulation"),
+ field("quantity","Opening quantity","number"),field("unit","Unit"),
+ field("price","Selling price per unit (TZS)","number"),
+ field("batch","Batch number"),field("expiry","Expiry date","date")
+ ],d=>{d.id=id("MED");d.quantity=Number(d.quantity);d.price=Number(d.price);db.medicines.unshift(d);toast("Medicine added to stock")})
+}
+function addInvoice(){
+ openForm("Create Patient Invoice",[
+ field("patientId","Patient","select",db.patients.map(p=>p.name+"|"+p.id).map(x=>x.split("|")[1])),
+ field("description","Service / charge description"),field("department","Department"),
+ field("amount","Amount (TZS)","number"),field("due","Due date","date"),
+ field("notes","Notes","textarea",null,false,true)
+ ],d=>{d.id=id("INV");d.amount=Number(d.amount);d.paid=0;d.balance=d.amount;d.status="Unpaid";d.date=dateNow();db.invoices.unshift(d);toast("Invoice created")})
+}
+function addPayment(){
+ const unpaid=db.invoices.filter(i=>i.balance>0);
+ if(!unpaid.length)return toast("There are no outstanding invoices");
+ openForm("Record Payment",[
+ field("invoiceId","Invoice","select",unpaid.map(i=>i.id+" · "+patientName(i.patientId)+" · "+money(i.balance))),
+ field("amount","Payment amount (TZS)","number"),field("method","Payment method","select",["Cash","Bank","M-Pesa","Airtel Money","Tigo Pesa","Insurance","Other"]),
+ field("reference","Transaction reference"),field("receivedBy","Cashier / receiving officer")
+ ],d=>{
+  const inv=db.invoices.find(i=>i.id===d.invoiceId);const amount=Number(d.amount);
+  if(!inv||amount<=0||amount>inv.balance){toast("Invalid amount or invoice balance");return}
+  d.id=id("PAY");d.date=dateNow();d.status="Recorded in demonstration";
+  inv.paid+=amount;inv.balance=inv.amount-inv.paid;inv.status=inv.balance===0?"Paid":"Partially paid";
+  db.payments.unshift(d);toast("Demonstration payment recorded")
+ })
+}
+function addAdmission(){
+ openForm("Patient Admission",[
+ field("patientId","Patient","select",db.patients.map(p=>p.name+"|"+p.id).map(x=>x.split("|")[1])),
+ field("ward","Ward","select",["Medical","Surgical","Maternity","Paediatric","Private","Observation","Other"]),
+ field("bed","Bed number"),field("admittingDoctor","Admitting doctor"),
+ field("reason","Admission reason","textarea",null,true,true)
+ ],d=>{d.id=id("ADM");d.date=dateNow();d.status="Admitted";db.admissions.unshift(d);toast("Admission recorded")})
+}
+function addDischarge(){
+ const active=db.admissions.filter(a=>a.status==="Admitted");
+ if(!active.length)return toast("No currently admitted patients");
+ openForm("Discharge Patient",[
+ field("admissionId","Admission","select",active.map(a=>a.id+" · "+patientName(a.patientId))),
+ field("doctor","Authorising doctor"),field("date","Discharge date","date"),
+ field("summary","Clinical discharge summary","textarea",null,true,true),
+ field("instructions","Discharge instructions","textarea",null,true,true)
+ ],d=>{const a=db.admissions.find(x=>x.id===d.admissionId);if(!a)return;a.status="Discharged";d.id=id("DIS");d.patientId=a.patientId;db.discharges.unshift(d);toast("Discharge recorded")})
+}
+function addInventory(){
+ openForm("Add Inventory Item",[
+ field("name","Item name"),field("category","Category","select",["Medical supplies","Consumables","Equipment","Cleaning","Office","Other"]),
+ field("quantity","Quantity","number"),field("unit","Unit"),field("location","Storage location"),
+ field("minimum","Minimum stock level","number")
+ ],d=>{d.id=id("STK");d.quantity=Number(d.quantity);d.minimum=Number(d.minimum);db.inventory.unshift(d);toast("Inventory item added")})
+}
+function addStaff(){
+ openForm("Register Staff Member",[
+ field("name","Full name"),field("role","Job title / role"),
+ field("department","Department"),field("phone","Telephone","tel"),
+ field("email","Email","email"),field("staffNo","Staff number"),
+ field("status","Employment status","select",["Active","On leave","Inactive"])
+ ],d=>{d.id=id("EMP");db.staff.unshift(d);toast("Staff member registered")})
+}
+function actionBtn(label,fn,cls="btn"){return `<button class="${cls}" onclick="${fn}">${label}</button>`}
+function searchBar(placeholder="Search records..."){return `<input class="search" id="tableSearch" placeholder="${placeholder}" oninput="filterTable()">`}
+function filterTable(){
+ const q=document.getElementById("tableSearch")?.value.toLowerCase()||"";
+ document.querySelectorAll("#dataTable tbody tr").forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?"":"none")
+}
+function render(){
+ const el=document.getElementById("screen");
+ const pages={
+ dashboard:dashboardPage,patients:patientsPage,appointments:appointmentsPage,
+ reception:receptionPage,queue:queuePage,triage:triagePage,
+ consultations:consultationsPage,laboratory:()=>servicePage("laboratory"),
+ radiology:()=>servicePage("radiology"),pharmacy:pharmacyPage,
+ billing:billingPage,payments:paymentsPage,admissions:admissionsPage,
+ discharge:dischargePage,inventory:inventoryPage,staff:staffPage,
+ reports:reportsPage,settings:settingsPage
+ };
+ el.innerHTML=(pages[currentPage]||dashboardPage)()
+}
+function dashboardPage(){
+ const today=dateNow(),todayAp=db.appointments.filter(a=>a.date===today).length;
+ const waiting=db.queue.filter(q=>q.status==="Waiting").length;
+ const active=db.admissions.filter(a=>a.status==="Admitted").length;
+ const revenue=db.payments.filter(p=>p.date===today).reduce((s,p)=>s+Number(p.amount),0);
+ return `<div class="welcome"><div><h1>Mbezi Medical Clinic</h1><p>Hospital Operations Overview · Mbezi Beach, Dar es Salaam, Tanzania</p></div><span class="date-label">${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</span></div>
+ <div class="grid stats">
+ ${stat("REGISTERED PATIENTS",db.patients.length,"♙","Patient registry")}
+ ${stat("TODAY'S APPOINTMENTS",todayAp,"▣","Scheduled today")}
+ ${stat("PATIENTS WAITING",waiting,"☷","Active queue")}
+ ${stat("CURRENT ADMISSIONS",active,"⌂","Inpatient register")}
+ </div>
+ <div class="grid two">
+ <div class="panel"><div class="panel-head"><h3>Quick Actions</h3><small>Operational shortcuts</small></div>
+ <div class="quick-grid">
+ <button class="quick" onclick="addPatient()"><b>♙</b>Register Patient</button>
+ <button class="quick" onclick="addAppointment()"><b>▣</b>Book Appointment</button>
+ <button class="quick" onclick="addQueue()"><b>⌂</b>Patient Check-in</button>
+ <button class="quick" onclick="go('billing')"><b>▤</b>Billing</button>
+ <button class="quick" onclick="addTriage()"><b>♥</b>Record Triage</button>
+ <button class="quick" onclick="addConsultation()"><b>✚</b>Consultation</button>
+ <button class="quick" onclick="addServiceRequest('laboratory')"><b>⚗</b>Lab Request</button>
+ <button class="quick" onclick="addPrescription()"><b>Rx</b>Prescription</button>
+ </div></div>
+ <div class="panel"><div class="panel-head"><h3>Today's Financial Activity</h3><small>Recorded payments</small></div>
+ <h2 style="color:var(--teal);font-size:27px">${money(revenue)}</h2>
+ <p style="font-size:11px;color:var(--muted)">Demonstration payments recorded today</p>
+ <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:15px;font-size:12px">Outstanding invoices: <strong>${money(db.invoices.reduce((s,i)=>s+i.balance,0))}</strong></div>
+ <div style="margin-top:12px;font-size:12px">Laboratory requests: <strong>${db.laboratory.length}</strong></div>
+ <div style="margin-top:12px;font-size:12px">Prescriptions: <strong>${db.prescriptions.length}</strong></div>
+ </div></div>
+ <div class="panel"><div class="panel-head"><h3>Recent Patient Registrations</h3><button class="btn secondary small" onclick="go('patients')">View all patients</button></div>
+ ${table(["PATIENT ID","PATIENT NAME","TELEPHONE","CATEGORY","REGISTRATION"],db.patients.slice(0,6).map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.name)}</td><td>${esc(p.phone)}</td><td>${esc(p.category)}</td><td>${esc(p.created)}</td></tr>`))}
+ </div>`
+}
+function patientsPage(){
+ return `${pageHead("Patient Management","Register, search and maintain the hospital patient directory.",actionBtn("+ Register Patient","addPatient()"))}
+ <div class="panel"><div class="toolbar">${searchBar("Search patient name, ID or telephone")}</div>
+ <div id="dataTable">${table(["PATIENT ID","NAME","GENDER","TELEPHONE","PAYMENT CATEGORY","ACTIONS"],db.patients.map(p=>`<tr><td>${esc(p.id)}</td><td><strong>${esc(p.name)}</strong></td><td>${esc(p.gender)}</td><td>${esc(p.phone)}</td><td>${esc(p.category)}</td><td><button class="btn secondary small" onclick="viewPatient('${p.id}')">View</button> <button class="btn danger small" onclick="deleteRecord('patients','${p.id}')">Delete</button></td></tr>`))}</div></div>`
+}
+function viewPatient(pid){
+ const p=db.patients.find(x=>x.id===pid);if(!p)return;
+ document.getElementById("modalTitle").textContent="Patient Record · "+p.id;
+ const rows=[
+ ["Full name",p.name],["Date of birth",p.dob],["Gender",p.gender],["Telephone",p.phone],
+ ["Email",p.email],["Address",p.address],["Next of kin",p.nextOfKin],["Next of kin telephone",p.kinPhone],
+ ["Payment category",p.category],["Insurance provider",p.insurance],["Registration date",p.created],["Notes",p.notes]
+ ];
+ document.getElementById("modalBody").innerHTML=`<div class="record-card">${rows.map(([a,b])=>`<p><strong>${esc(a)}:</strong> ${esc(b||"—")}</p>`).join("")}</div>
+ <h4>Related records</h4><p style="font-size:12px">Appointments: ${db.appointments.filter(x=>x.patientId===pid).length} · Consultations: ${db.consultations.filter(x=>x.patientId===pid).length} · Invoices: ${db.invoices.filter(x=>x.patientId===pid).length}</p>
+ <div class="actions"><button class="btn" onclick="closeModal();addAppointmentFor('${pid}')">Book appointment</button><button class="btn secondary" onclick="closeModal();go('billing')">View billing</button></div>`;
+ document.getElementById("modalBg").classList.add("show")
+}
+function addAppointmentFor(pid){
+ addAppointment();
+ setTimeout(()=>{const s=document.querySelector('#recordForm select[name="patientId"]');if(s)s.value=pid},20)
+}
+function appointmentsPage(){
+ return `${pageHead("Appointments","Schedule and manage outpatient and specialist appointments.",actionBtn("+ Book Appointment","addAppointment()"))}
+ <div class="panel"><div class="toolbar">${searchBar("Search appointments")}</div><div id="dataTable">${table(["REFERENCE","PATIENT","DATE","TIME","DEPARTMENT","DOCTOR","STATUS","ACTION"],db.appointments.map(a=>`<tr><td>${a.id}</td><td>${esc(patientName(a.patientId))}</td><td>${esc(a.date)}</td><td>${esc(a.time)}</td><td>${esc(a.department)}</td><td>${esc(a.doctor)}</td><td><span class="tag blue">${esc(a.status)}</span></td><td><button class="btn secondary small" onclick="changeStatus('appointments','${a.id}')">Update</button></td></tr>`))}</div></div>`
+}
+function receptionPage(){
+ return `${pageHead("Reception & Check-in","Register arrivals, confirm appointments and direct patients to services.",actionBtn("+ Patient Check-in","addQueue()"))}
+ <div class="grid stats">${stat("Registered patients",db.patients.length,"♙")}${stat("Arrivals today",db.queue.filter(q=>q.date===dateNow()).length,"⌂")}${stat("Waiting",db.queue.filter(q=>q.status==="Waiting").length,"☷")}${stat("Completed",db.queue.filter(q=>q.status==="Completed").length,"✓")}</div>
+ <div class="panel">${table(["QUEUE NO.","PATIENT","ARRIVAL","DEPARTMENT","PRIORITY","STATUS","ACTION"],db.queue.map(q=>`<tr><td>${q.id}</td><td>${esc(patientName(q.patientId))}</td><td>${esc(q.arrival)}</td><td>${esc(q.department)}</td><td>${esc(q.priority)}</td><td>${esc(q.status)}</td><td><button class="btn secondary small" onclick="changeStatus('queue','${q.id}')">Update</button></td></tr>`))}</div>`
+}
+function queuePage(){
+ return `${pageHead("Patient Queue","Monitor patient flow and progress through hospital service points.",actionBtn("+ Add to Queue","addQueue()"))}
+ <div class="panel">${table(["QUEUE REFERENCE","PATIENT","SERVICE POINT","PRIORITY","ARRIVAL","STATUS","ACTION"],db.queue.map(q=>`<tr><td>${q.id}</td><td>${esc(patientName(q.patientId))}</td><td>${esc(q.department)}</td><td>${q.priority==="Emergency"?'<span class="tag red">Emergency</span>':esc(q.priority)}</td><td>${q.arrival}</td><td>${esc(q.status)}</td><td><button class="btn secondary small" onclick="changeStatus('queue','${q.id}')">Progress</button></td></tr>`))}</div>`
+}
+function triagePage(){
+ return `${pageHead("Nursing & Triage","Capture initial assessment, vital signs and triage priority.",actionBtn("+ New Assessment","addTriage()"))}
+ <div class="notice">Emergency cases must receive immediate clinical attention. Routine billing or payment clearance must not delay emergency assessment and treatment.</div>
+ <div class="panel">${table(["REFERENCE","PATIENT","PRIORITY","TEMPERATURE","PULSE","BP","SPO₂","NURSE","DATE"],db.triage.map(t=>`<tr><td>${t.id}</td><td>${esc(patientName(t.patientId))}</td><td>${esc(t.priority)}</td><td>${esc(t.temperature)}</td><td>${esc(t.pulse)}</td><td>${esc(t.bp)}</td><td>${esc(t.spo2)}</td><td>${esc(t.nurse)}</td><td>${t.date}</td></tr>`))}</div>`
+}
+function consultationsPage(){
+ return `${pageHead("Clinical Consultations","Record clinician assessments, diagnoses, treatment plans and follow-up.",actionBtn("+ New Consultation","addConsultation()"))}
+ <div class="panel">${table(["REFERENCE","PATIENT","DOCTOR","COMPLAINT","DIAGNOSIS","DATE","ACTION"],db.consultations.map(c=>`<tr><td>${c.id}</td><td>${esc(patientName(c.patientId))}</td><td>${esc(c.doctor)}</td><td>${esc(c.complaint)}</td><td>${esc(c.diagnosis)}</td><td>${c.date}</td><td><button class="btn secondary small" onclick="viewText('${c.id}','consultations')">View</button></td></tr>`))}</div>`
+}
+function servicePage(type){
+ const lab=type==="laboratory",records=db[type],title=lab?"Laboratory":"Radiology & Imaging";
+ return `${pageHead(title,lab?"Manage test requests and record laboratory results.":"Manage imaging requests, reports and procedure status.",actionBtn("+ New Request",`addServiceRequest('${type}')`))}
+ <div class="panel">${table(["REFERENCE","PATIENT","TEST / PROCEDURE","REQUESTED BY","PRIORITY","DATE","STATUS","ACTION"],records.map(r=>`<tr><td>${r.id}</td><td>${esc(patientName(r.patientId))}</td><td>${esc(r.test)}</td><td>${esc(r.requestedBy)}</td><td>${esc(r.priority)}</td><td>${r.date}</td><td>${esc(r.status)}</td><td><button class="btn secondary small" onclick="updateResult('${type}','${r.id}')">Update result</button></td></tr>`))}</div>`
+}
+function updateResult(type,rid){
+ const r=db[type].find(x=>x.id===rid);if(!r)return;
+ openForm("Update Service Record",[
+ field("status","Status","select",["Requested","Sample collected","In progress","Completed","Validated","Cancelled"]),
+ field("result","Result / report","textarea",null,false,true)
+ ],d=>{Object.assign(r,d);toast("Record updated")})
+}
+function pharmacyPage(){
+ return `${pageHead("Pharmacy & Medicines","Manage prescriptions, medicine stock and dispensing records.",actionBtn("+ Add Medicine","addMedicine()"))}
+ <div class="actions" style="margin-bottom:15px">${actionBtn("+ New Prescription","addPrescription()")} ${actionBtn("Dispense Prescription","dispensePrescription()","btn dark")}</div>
+ <div class="grid two">
+ <div class="panel"><div class="panel-head"><h3>Medicine Stock</h3></div>${table(["MEDICINE","STRENGTH","STOCK","PRICE","BATCH","EXPIRY"],db.medicines.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.strength)}</td><td>${m.quantity}</td><td>${money(m.price)}</td><td>${esc(m.batch)}</td><td>${esc(m.expiry)}</td></tr>`))}</div>
+ <div class="panel"><div class="panel-head"><h3>Prescriptions</h3></div>${table(["PATIENT","MEDICINE","DOSAGE","QUANTITY","STATUS","ACTION"],db.prescriptions.map(r=>`<tr><td>${esc(patientName(r.patientId))}</td><td>${esc(r.medicine)}</td><td>${esc(r.dosage)}</td><td>${esc(r.quantity)}</td><td>${esc(r.status)}</td><td><button class="btn secondary small" onclick="viewText('${r.id}','prescriptions')">View</button></td></tr>`))}</div></div>`
+}
+function dispensePrescription(){
+ const pending=db.prescriptions.filter(p=>p.status==="Prescribed");
+ if(!pending.length)return toast("No pending prescriptions");
+ openForm("Dispense Prescription",[
+ field("prescriptionId","Prescription","select",pending.map(p=>p.id+" · "+patientName(p.patientId)+" · "+p.medicine)),
+ field("dispensedBy","Dispensing pharmacist")
+ ],d=>{
+  const p=db.prescriptions.find(x=>x.id===d.prescriptionId);if(!p)return;
+  const m=db.medicines.find(x=>x.name.toLowerCase()===p.medicine.toLowerCase());
+  if(m&&m.quantity<Number(p.quantity)){toast("Insufficient medicine stock");return}
+  if(m)m.quantity-=Number(p.quantity||0);
+  p.status="Dispensed";p.dispensedBy=d.dispensedBy;p.dispensedDate=dateNow();toast("Prescription marked dispensed")
+ })
+}
+function billingPage(){
+ const total=db.invoices.reduce((s,i)=>s+i.amount,0),paid=db.invoices.reduce((s,i)=>s+i.paid,0),balance=db.invoices.reduce((s,i)=>s+i.balance,0);
+ return `${pageHead("Accounts & Billing","Create invoices and monitor patient financial accounts.",actionBtn("+ Create Invoice","addInvoice()"))}
+ <div class="grid stats">${stat("TOTAL INVOICED",money(total),"▤")}${stat("PAYMENTS RECORDED",money(paid),"✓")}${stat("OUTSTANDING",money(balance),"!")}${stat("INVOICES",db.invoices.length,"▣")}</div>
+ <div class="notice">This demonstration records payment entries locally. It does not connect to a bank, mobile-money operator or insurance clearing system. A real payment must be independently verified before it is marked received.</div>
+ <div class="panel">${table(["INVOICE","PATIENT","DESCRIPTION","DEPARTMENT","AMOUNT","PAID","BALANCE","STATUS","ACTION"],db.invoices.map(i=>`<tr><td>${i.id}</td><td>${esc(patientName(i.patientId))}</td><td>${esc(i.description)}</td><td>${esc(i.department)}</td><td>${money(i.amount)}</td><td>${money(i.paid)}</td><td>${money(i.balance)}</td><td>${esc(i.status)}</td><td><button class="btn secondary small" onclick="viewInvoice('${i.id}')">View</button></td></tr>`))}</div>`
+}
+function viewInvoice(iid){
+ const i=db.invoices.find(x=>x.id===iid);if(!i)return;
+ document.getElementById("modalTitle").textContent="Invoice "+i.id;
+ document.getElementById("modalBody").innerHTML=`<div class="record-card"><h3>AAMUSH ABI FRONT DESK</h3><p>Patient: <strong>${esc(patientName(i.patientId))}</strong></p><p>Description: ${esc(i.description)}</p><p>Department: ${esc(i.department)}</p><p>Invoice date: ${i.date}</p><hr><p>Invoice total: <strong>${money(i.amount)}</strong></p><p>Paid: ${money(i.paid)}</p><h3>Balance: ${money(i.balance)}</h3><p>Status: ${esc(i.status)}</p></div><div class="actions"><button class="btn" onclick="closeModal();addPaymentFor('${iid}')">Record payment</button><button class="btn secondary" onclick="window.print()">Print</button></div>`;
+ document.getElementById("modalBg").classList.add("show")
+}
+function addPaymentFor(iid){addPayment();setTimeout(()=>{const s=document.querySelector('#recordForm select[name="invoiceId"]');if(s)s.value=iid},20)}
+function paymentsPage(){
+ return `${pageHead("Payments & Receipts","Record payment entries and review the payment register.",actionBtn("+ Record Payment","addPayment()"))}
+ <div class="notice">Payment status in this prototype means locally recorded, not independently verified by a payment provider. Do not issue this demonstration as an official financial receipt.</div>
+ <div class="panel">${table(["PAYMENT REF","INVOICE","PATIENT","AMOUNT","METHOD","TRANSACTION REF","DATE","CASHIER"],db.payments.map(p=>`<tr><td>${p.id}</td><td>${p.invoiceId}</td><td>${esc(patientName(db.invoices.find(i=>i.id===p.invoiceId)?.patientId))}</td><td>${money(p.amount)}</td><td>${esc(p.method)}</td><td>${esc(p.reference)}</td><td>${p.date}</td><td>${esc(p.receivedBy)}</td></tr>`))}</div>`
+}
+function admissionsPage(){
+ return `${pageHead("Admissions & Wards","Record inpatient admissions, ward allocation and patient status.",actionBtn("+ Admit Patient","addAdmission()"))}
+ <div class="panel">${table(["ADMISSION","PATIENT","WARD","BED","ADMITTING DOCTOR","DATE","STATUS"],db.admissions.map(a=>`<tr><td>${a.id}</td><td>${esc(patientName(a.patientId))}</td><td>${esc(a.ward)}</td><td>${esc(a.bed)}</td><td>${esc(a.admittingDoctor)}</td><td>${a.date}</td><td>${esc(a.status)}</td></tr>`))}</div>`
+}
+function dischargePage(){
+ return `${pageHead("Patient Discharge","Document discharge authorisation, summary and instructions.",actionBtn("+ Discharge Patient","addDischarge()"))}
+ <div class="notice">A real discharge workflow must include clinical authorisation, medication reconciliation, outstanding investigations, financial clearance where appropriate, and documented patient instructions. Emergency clinical care must not be withheld because of a payment dispute.</div>
+ <div class="panel">${table(["DISCHARGE REF","PATIENT","DATE","AUTHORISING DOCTOR","SUMMARY","INSTRUCTIONS"],db.discharges.map(d=>`<tr><td>${d.id}</td><td>${esc(patientName(d.patientId))}</td><td>${esc(d.date)}</td><td>${esc(d.doctor)}</td><td>${esc(d.summary)}</td><td>${esc(d.instructions)}</td></tr>`))}</div>`
+}
+function inventoryPage(){
+ return `${pageHead("Stores & Inventory","Track supplies, equipment, quantities and minimum stock levels.",actionBtn("+ Add Inventory Item","addInventory()"))}
+ <div class="panel">${table(["ITEM REF","ITEM","CATEGORY","QUANTITY","UNIT","LOCATION","MINIMUM","STATUS"],db.inventory.map(i=>`<tr><td>${i.id}</td><td>${esc(i.name)}</td><td>${esc(i.category)}</td><td>${i.quantity}</td><td>${esc(i.unit)}</td><td>${esc(i.location)}</td><td>${i.minimum}</td><td>${i.quantity<=i.minimum?'<span class="tag red">Low stock</span>':'<span class="tag green">In stock</span>'}</td></tr>`))}</div>`
+}
+function staffPage(){
+ return `${pageHead("Staff Management","Maintain the staff directory and departmental assignments.",actionBtn("+ Register Staff","addStaff()"))}
+ <div class="panel">${table(["STAFF NO.","NAME","ROLE","DEPARTMENT","TELEPHONE","EMAIL","STATUS"],db.staff.map(s=>`<tr><td>${esc(s.staffNo)}</td><td>${esc(s.name)}</td><td>${esc(s.role)}</td><td>${esc(s.department)}</td><td>${esc(s.phone)}</td><td>${esc(s.email)}</td><td>${esc(s.status)}</td></tr>`))}</div>`
+}
+function reportsPage(){
+ const sum=(arr,key)=>arr.reduce((s,x)=>s+Number(x[key]||0),0);
+ const data=[["Registered patients",db.patients.length],["Appointments",db.appointments.length],["Consultations",db.consultations.length],["Laboratory requests",db.laboratory.length],["Radiology requests",db.radiology.length],["Prescriptions",db.prescriptions.length],["Invoices",db.invoices.length],["Payments recorded",db.payments.length],["Admissions",db.admissions.length],["Discharges",db.discharges.length]];
+ return `${pageHead("Reports & Analytics","Review current demonstration data and export operational registers.",`<button class="btn" onclick="exportAll()">Export data (CSV)</button>`)}
+ <div class="grid two"><div class="panel"><div class="panel-head"><h3>Operational Summary</h3></div>${table(["INDICATOR","TOTAL"],data.map(x=>`<tr><td>${x[0]}</td><td><strong>${x[1]}</strong></td></tr>`))}</div>
+ <div class="panel"><div class="panel-head"><h3>Financial Summary</h3></div><div class="record-card"><p>Total invoiced</p><h2>${money(sum(db.invoices,"amount"))}</h2></div><div class="record-card"><p>Payments recorded</p><h2>${money(sum(db.payments,"amount"))}</h2></div><div class="record-card"><p>Outstanding balances</p><h2>${money(sum(db.invoices,"balance"))}</h2></div></div></div>`
+}
+function settingsPage(){
+ return `${pageHead("System Settings","Institution profile and local demonstration data controls.")}
+ <div class="panel"><h3>Institution Profile</h3><div class="form-grid">
+ <div class="field"><label>Institution name</label><input id="instName" value="Mbezi Medical Clinic"></div>
+ <div class="field"><label>Short name</label><input id="instShort" value="MMC"></div>
+ <div class="field"><label>Location</label><input id="instLocation" value="Mbezi Beach, Dar es Salaam, Tanzania"></div>
+ <div class="field"><label>System product</label><input value="AAMUSH ABI FRONT DESK" disabled></div>
+ </div><div style="margin-top:15px"><button class="btn" onclick="saveSettings()">Save profile</button></div></div>
+ <div class="panel"><h3>Demonstration Data Management</h3><p style="font-size:12px;color:var(--muted)">Records are stored in this browser only. Clearing browser data may permanently remove them. Export before resetting.</p>
+ <div class="actions"><button class="btn secondary" onclick="exportAll()">Export all data</button><button class="btn danger" onclick="resetData()">Reset demonstration records</button></div></div>
+ <div class="panel"><h3>System Information</h3><p style="font-size:12px;line-height:1.9">Product: AAMUSH ABI FRONT DESK<br>Developer: AAMUSH TECHNOLOGIES<br>Release: 1.0 Demonstration<br>Storage: Browser local storage<br>Deployment target: GitHub Pages frontend</p></div>`
+}
+function saveSettings(){toast("Institution profile saved for this session")}
+function changeStatus(type,rid){
+ const r=db[type].find(x=>x.id===rid);if(!r)return;
+ const options=type==="queue"?["Waiting","In service","Referred","Completed","Cancelled"]:["Booked","Confirmed","Arrived","Completed","Cancelled"];
+ const next=options[(options.indexOf(r.status)+1)%options.length];r.status=next;saveDB();render();toast("Status updated: "+next)
+}
+function deleteRecord(type,rid){
+ if(!confirm("Delete this demonstration record?"))return;
+ db[type]=db[type].filter(x=>x.id!==rid);saveDB();render();toast("Record deleted")
+}
+function viewText(rid,type){
+ const r=db[type].find(x=>x.id===rid);if(!r)return;
+ document.getElementById("modalTitle").textContent="Record details";
+ document.getElementById("modalBody").innerHTML=`<div class="record-card">${Object.entries(r).map(([k,v])=>`<p><strong>${esc(k)}:</strong> ${esc(v)}</p>`).join("")}</div>`;
+ document.getElementById("modalBg").classList.add("show")
+}
+function exportAll(){
+ const csv=(arr)=>{if(!arr.length)return "";const keys=[...new Set(arr.flatMap(o=>Object.keys(o)))];return [keys.join(","),...arr.map(o=>keys.map(k=>'"'+String(o[k]??"").replace(/"/g,'""')+'"').join(","))].join("\n")};
+ const content=Object.entries(db).map(([name,rows])=>"### "+name.toUpperCase()+"\n"+csv(rows)).join("\n\n");
+ const blob=new Blob([content],{type:"text/csv;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="aamush-hospital-demonstration-export.csv";a.click();URL.revokeObjectURL(a.href);toast("Data export generated")
+}
+function resetData(){
+ if(!confirm("This permanently clears all local demonstration records in this browser. Continue?"))return;
+ db=structuredClone(defaults);saveDB();render();toast("Demonstration records reset")
+}
+render();
+</script>
+</body>
+</html>

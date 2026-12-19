@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b46">
-<title>AAMUSH ABI FRONT DESK | Hospital Management System</title>
- 
+
 <style>
 :root{
  --navy:#102b46;--navy2:#173d5c;--teal:#087f83;
@@ -121,113 +120,324 @@ tr:last-child td{border-bottom:0}
  .top-right .status{display:none}
 }
  
+
 /* =====================================================
    AAMUSH ABI FRONT DESK
-   SLIM NAVIGATION RAIL AND FULL WORKSPACE
+   COMMAND CENTRE NAVIGATION SYSTEM
+   SLIM NAVIGATION RAIL + EXPANDING MENU
    ===================================================== */
 
 :root {
     --abi-sidebar-width: 76px;
+    --abi-sidebar-expanded: 260px;
 }
 
 /* APPLICATION BACKGROUND */
+
 body {
     background:
-        radial-gradient(circle at 80% 10%, #16466b 0%, transparent 38%),
-        linear-gradient(135deg, #071426, #102b49 55%, #071426);
+        radial-gradient(
+            circle at 80% 10%,
+            #16466b 0%,
+            transparent 38%
+        ),
+        linear-gradient(
+            135deg,
+            #071426,
+            #102b49 55%,
+            #071426
+        );
     min-height: 100vh;
 }
 
-/* SLIM LEFT NAVIGATION */
+/* =====================================================
+   1. SLIM NAVIGATION RAIL
+   ===================================================== */
+
 .sidebar {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
     bottom: 0 !important;
-    width: 76px !important;
+
+    width: var(--abi-sidebar-width) !important;
     height: 100vh !important;
+
     display: flex !important;
     flex-direction: column !important;
-    overflow-y: auto !important;
+
     overflow-x: hidden !important;
+    overflow-y: auto !important;
+
     z-index: 1000 !important;
+
     background: linear-gradient(
         180deg,
         #101b3d,
         #173d70 60%,
         #102b46
     ) !important;
+
     border-right: 1px solid #087f83 !important;
     box-shadow: 5px 0 25px #0005 !important;
+
     transform: none !important;
+
+    transition: width .25s ease !important;
 }
 
-/* NAVIGATION BUTTONS */
+/* EXPAND MENU ON HOVER, FOCUS OR MENU ACTIVATION */
+
+.sidebar:hover,
+.sidebar:focus-within,
+.sidebar.open {
+    width: var(--abi-sidebar-expanded) !important;
+}
+
+/* =====================================================
+   2. BRAND AREA
+   ===================================================== */
+
+.brand {
+    padding: 15px 8px !important;
+    text-align: center !important;
+    flex-shrink: 0;
+}
+
+.logo {
+    margin: 0 auto !important;
+}
+
+.brand h2,
+.brand p {
+    display: none !important;
+}
+
+.sidebar:hover .brand,
+.sidebar:focus-within .brand,
+.sidebar.open .brand {
+    padding: 25px 20px 20px !important;
+    text-align: left !important;
+}
+
+.sidebar:hover .logo,
+.sidebar:focus-within .logo,
+.sidebar.open .logo {
+    margin: 0 0 12px !important;
+}
+
+.sidebar:hover .brand h2,
+.sidebar:focus-within .brand h2,
+.sidebar.open .brand h2 {
+    display: block !important;
+    font-size: 17px !important;
+}
+
+.sidebar:hover .brand p,
+.sidebar:focus-within .brand p,
+.sidebar.open .brand p {
+    display: block !important;
+    font-size: 11px !important;
+}
+
+/* =====================================================
+   3. NAVIGATION SECTION HEADINGS
+   ===================================================== */
+
+.nav-label {
+    display: none !important;
+}
+
+.sidebar:hover .nav-label,
+.sidebar:focus-within .nav-label,
+.sidebar.open .nav-label {
+    display: block !important;
+    padding: 20px 20px 8px !important;
+}
+
+/* =====================================================
+   4. NAVIGATION BUTTONS
+   ===================================================== */
+
 .nav button {
     width: 100% !important;
-    min-height: 54px !important;
-    padding: 10px 4px !important;
+    min-height: 52px !important;
+
     display: flex !important;
-    flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 0 !important;
+
+    padding: 10px 5px !important;
+
+    gap: 12px !important;
+
     text-align: center !important;
     white-space: nowrap !important;
+
     font-size: 0 !important;
+
     border-radius: 8px !important;
+    border-left: 3px solid transparent !important;
 }
 
-/* KEEP THE ICONS VISIBLE */
-.nav button span {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    font-size: 23px !important;
-    line-height: 1 !important;
+/* ICONS REMAIN VISIBLE */
+
+.nav button span:first-child {
     width: 100% !important;
+    min-width: 0 !important;
+    font-size: 23px !important;
+    text-align: center !important;
 }
 
-/* ACTIVE AND HOVER STATES */
-.nav button:hover {
+/* SHOW COMPLETE MODULE NAMES WHEN EXPANDED */
+
+.sidebar:hover .nav button,
+.sidebar:focus-within .nav button,
+.sidebar.open .nav button {
+    justify-content: flex-start !important;
+    padding: 12px 19px !important;
+    text-align: left !important;
+    font-size: 13px !important;
+}
+
+.sidebar:hover .nav button span:first-child,
+.sidebar:focus-within .nav button span:first-child,
+.sidebar.open .nav button span:first-child {
+    width: 20px !important;
+    min-width: 20px !important;
+    font-size: 16px !important;
+}
+
+/* NAVIGATION INTERACTION */
+
+.nav button:hover,
+.nav button.active {
     background: #087f83 !important;
     color: #ffffff !important;
 }
 
 .nav button.active {
-    background: #087f83 !important;
-    color: #ffffff !important;
     border-left: 4px solid #ffc857 !important;
 }
 
-/* MAIN WORKSPACE */
+/* =====================================================
+   5. SIDEBAR FOOTER
+   ===================================================== */
+
+.sidebar-foot {
+    display: none !important;
+}
+
+.sidebar:hover .sidebar-foot,
+.sidebar:focus-within .sidebar-foot,
+.sidebar.open .sidebar-foot {
+    display: block !important;
+    padding: 18px 20px !important;
+    margin-top: auto !important;
+}
+
+/* =====================================================
+   6. MAIN APPLICATION WORKSPACE
+   ===================================================== */
+
 .main {
-    margin-left: 76px !important;
-    width: calc(100% - 76px) !important;
+    margin-left: var(--abi-sidebar-width) !important;
+
+    width: calc(
+        100% - var(--abi-sidebar-width)
+    ) !important;
+
     min-width: 0 !important;
     min-height: 100vh !important;
+
     background: transparent !important;
 }
 
 .content {
     width: 100% !important;
     max-width: none !important;
+
     min-height: calc(100vh - 100px) !important;
+
     padding: 25px !important;
+
     background: transparent !important;
 }
 
-/* TOP BAR */
+/* =====================================================
+   7. TOP APPLICATION BAR
+   ===================================================== */
+
 .topbar {
     width: 100% !important;
+
     background: #10243ddd !important;
+
+    border-bottom: 1px solid #ffffff20 !important;
+
     backdrop-filter: blur(12px);
 }
 
-/* RESPONSIVE WORKSPACE */
+.topbar h3 {
+    color: #ffffff !important;
+}
+
+.topbar small {
+    color: #b8c9d7 !important;
+}
+
+.menu-toggle {
+    background: #087f83 !important;
+    color: #ffffff !important;
+}
+
+/* =====================================================
+   8. TEXT VISIBILITY ON DARK BACKGROUND
+   ===================================================== */
+
+.page-title,
+.welcome h1 {
+    color: #ffffff !important;
+}
+
+.page-sub,
+.welcome p,
+.date-label,
+.footer {
+    color: #c0d0df !important;
+}
+
+/* KEEP WORKING PANELS CLEAR AND READABLE */
+
+.panel,
+.stat {
+    background: #ffffff !important;
+    color: #25364a !important;
+}
+
+/* =====================================================
+   9. MOBILE RESPONSIVENESS
+   ===================================================== */
+
 @media(max-width:700px) {
+
+    :root {
+        --abi-sidebar-width: 66px;
+        --abi-sidebar-expanded: 250px;
+    }
+
     .sidebar {
         width: 66px !important;
+        transform: none !important;
+    }
+
+    .sidebar:hover,
+    .sidebar:focus-within {
+        width: 66px !important;
+    }
+
+    .sidebar.open {
+        width: 250px !important;
     }
 
     .main {
@@ -236,29 +446,90 @@ body {
     }
 
     .content {
-        padding: 15px 10px !important;
+        padding: 16px 11px !important;
     }
 
-    .nav button {
-        min-height: 48px !important;
+    .topbar {
+        height: 62px !important;
+        padding: 0 10px !important;
     }
 
-    .nav button span {
-        font-size: 21px !important;
+    .menu-toggle {
+        display: block !important;
+    }
+
+    .sidebar.open .brand h2,
+    .sidebar.open .brand p {
+        display: block !important;
+    }
+
+    .sidebar.open .nav-label {
+        display: block !important;
+    }
+
+    .sidebar.open .sidebar-foot {
+        display: block !important;
+    }
+
+    .sidebar.open .nav button {
+        justify-content: flex-start !important;
+        font-size: 13px !important;
+    }
+
+    .sidebar.open .nav button span:first-child {
+        width: 20px !important;
+        min-width: 20px !important;
+        font-size: 16px !important;
     }
 
     .stats {
-        grid-template-columns: repeat(2,minmax(0,1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .two {
         grid-template-columns: 1fr;
     }
 
+    .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .form-grid {
         grid-template-columns: 1fr;
     }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .modal {
+        width: 100% !important;
+        max-height: 88vh !important;
+        padding: 17px !important;
+    }
+
+    .top-right .status {
+        display: none;
+    }
 }
+
+/* SMALL MOBILE SCREENS */
+
+@media(max-width:380px) {
+
+    .content {
+        padding: 12px 8px !important;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar h3 {
+        font-size: 14px !important;
+    }
+}
+
 
 
 </style>

@@ -6,164 +6,6 @@
 <meta name="theme-color" content="#102b46">
 <title>AAMUSH ABI FRONT DESK | Hospital Management System</title>
  
-/* =====================================================
-   AAMUSH ABI FRONT DESK
-   PERMANENT COLOURFUL NAVIGATION
-   ===================================================== */
-
-:root {
-    --abi-sidebar-width: 270px;
-    --abi-navy: #101b3d;
-    --abi-blue: #173d70;
-    --abi-cyan: #00c6d7;
-    --abi-purple: #7957e8;
-    --abi-gold: #ffc857;
-    --abi-text: #eaf3ff;
-}
-
-.sidebar,
-#sidebar {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    bottom: 0 !important;
-    width: var(--abi-sidebar-width) !important;
-    min-width: var(--abi-sidebar-width) !important;
-    height: 100vh !important;
-    z-index: 9999 !important;
-
-    display: flex !important;
-    flex-direction: column !important;
-
-    background:
-        radial-gradient(circle at 15% 10%, rgba(0,198,215,.22), transparent 32%),
-        radial-gradient(circle at 90% 75%, rgba(121,87,232,.25), transparent 35%),
-        linear-gradient(160deg, #101b3d 0%, #142d58 55%, #102b49 100%) !important;
-
-    border-right: 1px solid rgba(0,198,215,.35) !important;
-    box-shadow: 8px 0 35px rgba(4,15,38,.25) !important;
-
-    transform: translateX(0) !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    transition: none !important;
-}
-
-/* Sidebar scrollbar */
-.sidebar::-webkit-scrollbar,
-#sidebar::-webkit-scrollbar {
-    width: 5px;
-}
-
-.sidebar::-webkit-scrollbar-thumb,
-#sidebar::-webkit-scrollbar-thumb {
-    background: linear-gradient(var(--abi-cyan), var(--abi-purple));
-    border-radius: 10px;
-}
-
-/* Navigation headings */
-.sidebar .nav-group,
-#sidebar .nav-group {
-    color: #8de9f0 !important;
-    border-bottom: 1px solid rgba(255,255,255,.07);
-}
-
-/* Navigation buttons */
-.sidebar .nav-item,
-#sidebar .nav-item {
-    color: #eaf3ff !important;
-    border: 1px solid transparent !important;
-    border-radius: 9px !important;
-    margin: 4px 9px !important;
-    padding: 11px 12px !important;
-    background: rgba(255,255,255,.035) !important;
-    transition: background .2s ease, border-color .2s ease !important;
-}
-
-.sidebar .nav-item:hover,
-#sidebar .nav-item:hover {
-    background: linear-gradient(
-        100deg,
-        rgba(0,198,215,.22),
-        rgba(121,87,232,.22)
-    ) !important;
-    border-color: rgba(0,198,215,.45) !important;
-    color: #ffffff !important;
-}
-
-/* Active navigation item */
-.sidebar .nav-item.active,
-#sidebar .nav-item.active,
-.sidebar .nav-item[aria-current="page"],
-#sidebar .nav-item[aria-current="page"] {
-    background: linear-gradient(
-        105deg,
-        #087eae,
-        #6450d5
-    ) !important;
-    color: #ffffff !important;
-    border-left: 4px solid var(--abi-gold) !important;
-    box-shadow: 0 4px 15px rgba(0,198,215,.2) !important;
-}
-
-/* Submenus */
-.sidebar .submenu,
-#sidebar .submenu {
-    background: rgba(4,13,34,.35) !important;
-    border-left: 2px solid rgba(0,198,215,.5) !important;
-    margin-left: 17px !important;
-}
-
-/* Sidebar footer */
-.sidebar .sidebar-footer,
-#sidebar .sidebar-footer {
-    color: #b9d8f3 !important;
-    border-top: 1px solid rgba(255,255,255,.12) !important;
-    background: rgba(4,13,34,.35) !important;
-    padding: 15px !important;
-}
-
-/* Keep workspace alongside permanent navigation */
-.main-content,
-#main-content,
-.main,
-main {
-    margin-left: var(--abi-sidebar-width) !important;
-    width: calc(100% - var(--abi-sidebar-width)) !important;
-    min-width: 0 !important;
-}
-
-/* Permanent navigation on smaller screens */
-@media (max-width: 750px) {
-    :root {
-        --abi-sidebar-width: 215px;
-    }
-
-    .sidebar,
-    #sidebar,
-    .sidebar.mobile-open,
-    #sidebar.mobile-open {
-        position: fixed !important;
-        left: 0 !important;
-        top: 0 !important;
-        bottom: 0 !important;
-        width: var(--abi-sidebar-width) !important;
-        transform: translateX(0) !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-    }
-
-    .main-content,
-    #main-content,
-    .main,
-    main {
-        margin-left: var(--abi-sidebar-width) !important;
-        width: calc(100% - var(--abi-sidebar-width)) !important;
-    }
-}
-
 <style>
 :root{
  --navy:#102b46;--navy2:#173d5c;--teal:#087f83;
@@ -278,6 +120,166 @@ tr:last-child td{border-bottom:0}
  .field.full{grid-column:auto}
  .top-right .status{display:none}
 }
+ 
+/* =========================================================
+   AAMUSH ABI FRONT DESK
+   PERMANENT SIDEBAR NAVIGATION
+   ========================================================= */
+
+:root {
+    --abi-sidebar-width: 260px;
+    --abi-navy: #101b3d;
+    --abi-blue: #173d70;
+    --abi-teal: #087f83;
+    --abi-cyan: #00c6d7;
+    --abi-purple: #7957e8;
+    --abi-gold: #ffc857;
+}
+
+/* PERMANENT SIDEBAR */
+.sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: var(--abi-sidebar-width) !important;
+    height: 100vh !important;
+    z-index: 1000 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    transform: translateX(0) !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    background:
+        radial-gradient(circle at 15% 10%, #00c6d733, transparent 35%),
+        radial-gradient(circle at 90% 85%, #7957e844, transparent 38%),
+        linear-gradient(155deg, #101b3d 0%, #173d70 60%, #102b46 100%) !important;
+
+    border-right: 1px solid #00c6d766 !important;
+    box-shadow: 7px 0 30px #071a2d40 !important;
+    transition: none !important;
+}
+
+/* DISABLE SLIDE-IN / SLIDE-OUT */
+.sidebar.open {
+    transform: translateX(0) !important;
+}
+
+.sidebar:not(.open) {
+    transform: translateX(0) !important;
+}
+
+/* NAVIGATION TEXT */
+.sidebar,
+.sidebar a,
+.sidebar button,
+.sidebar span {
+    color: #eaf3ff;
+}
+
+/* NAVIGATION ITEMS */
+.sidebar button,
+.sidebar a,
+.sidebar .nav-item {
+    border-radius: 8px !important;
+    transition: all .2s ease !important;
+}
+
+/* HOVER EFFECT */
+.sidebar button:hover,
+.sidebar a:hover,
+.sidebar .nav-item:hover {
+    background: linear-gradient(
+        100deg,
+        #087f83,
+        #6554c0
+    ) !important;
+
+    color: #ffffff !important;
+    border-color: #00c6d7 !important;
+    transform: translateX(3px);
+}
+
+/* ACTIVE MODULE */
+.sidebar .active,
+.sidebar .nav-item.active,
+.sidebar a.active {
+    background: linear-gradient(
+        100deg,
+        #087f83,
+        #6554c0
+    ) !important;
+
+    color: #ffffff !important;
+    border-left: 4px solid var(--abi-gold) !important;
+    box-shadow: 0 4px 15px #00c6d733 !important;
+}
+
+/* NAVIGATION CATEGORY HEADINGS */
+.sidebar h3,
+.sidebar .nav-heading,
+.sidebar .section-title {
+    color: #65e4eb !important;
+}
+
+/* SIDEBAR SCROLLBAR */
+.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        var(--abi-cyan),
+        var(--abi-purple)
+    );
+    border-radius: 10px;
+}
+
+/* MAIN WORKSPACE */
+.main {
+    margin-left: var(--abi-sidebar-width) !important;
+    width: calc(100% - var(--abi-sidebar-width)) !important;
+    min-width: 0 !important;
+}
+
+/* KEEP NAVIGATION PERMANENT ON MOBILE */
+@media (max-width: 700px) {
+    .sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        width: 175px !important;
+        height: 100vh !important;
+        transform: translateX(0) !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .sidebar.open,
+    .sidebar:not(.open) {
+        transform: translateX(0) !important;
+    }
+
+    .main {
+        margin-left: 175px !important;
+        width: calc(100% - 175px) !important;
+    }
+
+    .menu-toggle {
+        display: none !important;
+    }
+
+    .content {
+        padding: 14px 10px !important;
+    }
+}
+
 </style>
 </head>
 <body>
